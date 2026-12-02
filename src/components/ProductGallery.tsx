@@ -1,9 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
 
-export function ProductGallery({
+export function ProductGallery(props: {
+  images: string[];
+  name: string;
+  badge?: string | null;
+}) {
+  return <ProductGalleryContent key={props.images.join("|")} {...props} />;
+}
+
+function ProductGalleryContent({
   images,
   name,
   badge,
@@ -25,10 +33,6 @@ export function ProductGallery({
     },
     [images.length],
   );
-
-  useEffect(() => {
-    setActive(0);
-  }, [images.join("|")]);
 
   return (
     <div className="lg:sticky lg:top-32">

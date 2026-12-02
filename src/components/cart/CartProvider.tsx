@@ -49,22 +49,40 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [lastAdded, setLastAdded] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as CartItem[];
-        if (Array.isArray(parsed)) {
-          setItems(
-            parsed
-              .filter((item) => item && typeof item.slug === "string")
-              .map((item) => ({ ...item, quantity: Math.max(1, item.quantity ?? 1) })),
-          );
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as unknown;
+          if (Array.isArray(parsed)) {
+            const restored = parsed.filter((item): item is CartItem => {
+              if (!item || typeof item !== "object") return false;
+              const candidate = item as Partial<CartItem>;
+              return (
+                typeof candidate.slug === "string" &&
+                /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(candidate.slug) &&
+                typeof candidate.name === "string" &&
+                candidate.name.length <= 160 &&
+                typeof candidate.image === "string" &&
+                candidate.image.length <= 2_000 &&
+                Number.isSafeInteger(candidate.unitPrice) &&
+                (candidate.unitPrice ?? -1) >= 0 &&
+                Number.isSafeInteger(candidate.quantity) &&
+                (candidate.quantity ?? 0) >= 1 &&
+                (candidate.quantity ?? 100) <= 99 &&
+                (candidate.variant === undefined ||
+                  (typeof candidate.variant === "string" && candidate.variant.length <= 300))
+              );
+            });
+            setItems(restored);
+          }
         }
+      } catch {
+        // Ignore malformed storage.
       }
-    } catch {
-      // Ignore malformed storage.
-    }
-    setHydrated(true);
+      setHydrated(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {

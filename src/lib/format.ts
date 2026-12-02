@@ -59,9 +59,3 @@ export function computeTotals(subtotal: number, shippingMethod: string) {
   const tax = Math.round(subtotal * TAX_RATE);
   return { shipping, tax, total: subtotal + shipping + tax, freeShipping };
 }
-
-export function generateOrderNumber() {
-  const stamp = Date.now().toString(36).toUpperCase().slice(-5);
-  const rand = Math.random().toString(36).toUpperCase().slice(2, 5);
-  return `ZV-${stamp}${rand}`;
-}

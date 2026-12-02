@@ -237,7 +237,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-[11px] uppercase tracking-widest-xs text-clay-600">
-                  The studio's favourites
+                  The studio&apos;s favourites
                 </p>
                 <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3rem)] font-light leading-tight">
                   Pieces our team keeps coming back to

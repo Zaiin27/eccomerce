@@ -14,7 +14,6 @@ import {
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  LockIcon,
   MinusIcon,
   PlusIcon,
   TruckIcon,
@@ -32,10 +31,6 @@ type Form = {
   country: string;
   shippingMethod: string;
   giftNote: string;
-  cardName: string;
-  cardNumber: string;
-  expiry: string;
-  cvc: string;
 };
 
 const EMPTY: Form = {
@@ -50,13 +45,9 @@ const EMPTY: Form = {
   country: "United States",
   shippingMethod: "standard",
   giftNote: "",
-  cardName: "",
-  cardNumber: "",
-  expiry: "",
-  cvc: "",
 };
 
-const STEPS = ["Contact", "Delivery", "Payment"];
+const STEPS = ["Contact", "Delivery", "Review"];
 
 export function CheckoutFlow() {
   const { items, subtotal, updateQuantity, removeItem, clear, hydrated } = useCart();
@@ -89,13 +80,6 @@ export function CheckoutFlow() {
       if (!form.address1.trim()) next.address1 = "Street address is required";
       if (!form.city.trim()) next.city = "City is required";
       if (!form.postalCode.trim()) next.postalCode = "Postcode is required";
-    }
-    if (index === 2) {
-      if (!form.cardName.trim()) next.cardName = "Name on card is required";
-      if (form.cardNumber.replace(/\s/g, "").length < 15)
-        next.cardNumber = "Enter a 16-digit card number";
-      if (!/^\d{2}\/\d{2}$/.test(form.expiry)) next.expiry = "Use MM/YY";
-      if (form.cvc.length < 3) next.cvc = "3–4 digits";
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -297,52 +281,10 @@ export function CheckoutFlow() {
 
           {step === 2 && (
             <div className="animate-fade-in">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl">Payment</h2>
-                <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest-xs text-ink-muted">
-                  <LockIcon className="h-3.5 w-3.5" /> Encrypted
-                </span>
-              </div>
+              <h2 className="font-display text-xl">Review your order</h2>
               <p className="mt-1 text-[13px] text-ink-muted">
-                Demo store — use any numbers. No card is charged and nothing is stored.
+                This demo does not collect card details or process payments. No payment will be charged.
               </p>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                <Field label="Name on card" value={form.cardName} error={errors.cardName} onChange={(v) => set("cardName", v)} placeholder="Rowan Ellis" className="sm:col-span-2" />
-                <Field
-                  label="Card number"
-                  value={form.cardNumber}
-                  error={errors.cardNumber}
-                  onChange={(value) =>
-                    set(
-                      "cardNumber",
-                      value
-                        .replace(/\D/g, "")
-                        .slice(0, 16)
-                        .replace(/(.{4})/g, "$1 ")
-                        .trim(),
-                    )
-                  }
-                  placeholder="4242 4242 4242 4242"
-                  className="sm:col-span-2"
-                />
-                <Field
-                  label="Expiry"
-                  value={form.expiry}
-                  error={errors.expiry}
-                  onChange={(value) => {
-                    const digits = value.replace(/\D/g, "").slice(0, 4);
-                    set("expiry", digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits);
-                  }}
-                  placeholder="09/29"
-                />
-                <Field
-                  label="CVC"
-                  value={form.cvc}
-                  error={errors.cvc}
-                  onChange={(value) => set("cvc", value.replace(/\D/g, "").slice(0, 4))}
-                  placeholder="123"
-                />
-              </div>
               {serverError && (
                 <p className="mt-5 rounded-lg bg-clay-500/10 px-4 py-3 text-[13px] text-clay-600">
                   {serverError}
@@ -379,7 +321,7 @@ export function CheckoutFlow() {
                 disabled={submitting}
                 className="inline-flex items-center gap-2 rounded-full bg-clay-600 px-8 py-4 text-[11px] uppercase tracking-widest-xs text-sand-50 transition hover:bg-espresso disabled:opacity-60"
               >
-                {submitting ? "Placing order…" : `Pay ${formatPrice(totals.total)}`}
+                {submitting ? "Placing order…" : "Place demo order"}
               </button>
             )}
           </div>

@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Complete your Zenvocraft order — encrypted, simple, and human-supported.",
+  description: "Review your Zenvocraft order. This demo does not collect card details or process payments.",
 };
 
 export default function CheckoutPage() {

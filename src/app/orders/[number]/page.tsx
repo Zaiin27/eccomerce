@@ -7,7 +7,10 @@ import { CheckIcon, ShieldIcon, TruckIcon } from "@/components/icons";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Order confirmed" };
+export const metadata: Metadata = {
+  title: "Order confirmed",
+  robots: { index: false, follow: false },
+};
 
 export default async function OrderPage({
   params,
@@ -35,9 +38,8 @@ export default async function OrderPage({
           Thank you, {order.fullName.split(" ")[0]}. Your order is confirmed.
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-soft">
-          A confirmation is on its way to {order.email}. Our studio team reviews every
-          order by hand, so you&apos;ll get a personal note with your delivery window within
-          one business day.
+          This demo order is recorded for preview. No payment was processed and no
+          confirmation email was sent.
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -146,7 +148,7 @@ export default async function OrderPage({
                 <dd>{formatPrice(order.tax)}</dd>
               </div>
               <div className="flex items-baseline justify-between border-t border-sand-200 pt-4">
-                <dt className="font-display text-lg">Total paid</dt>
+                <dt className="font-display text-lg">Order total</dt>
                 <dd className="font-display text-2xl">{formatPrice(order.total)}</dd>
               </div>
             </dl>

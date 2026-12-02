@@ -22,13 +22,17 @@ const ROOM_LINKS = [
 ];
 
 export function SiteHeader({ collections }: { collections: NavCollection[] }) {
+  const pathname = usePathname();
+  return <SiteHeaderContent key={pathname} collections={collections} />;
+}
+
+function SiteHeaderContent({ collections }: { collections: NavCollection[] }) {
   const { count, openCart, hydrated } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [term, setTerm] = useState("");
-  const pathname = usePathname();
   const router = useRouter();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -48,12 +52,6 @@ export function SiteHeader({ collections }: { collections: NavCollection[] }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setMenuOpen(false);
-    setMegaOpen(false);
-    setSearchOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
