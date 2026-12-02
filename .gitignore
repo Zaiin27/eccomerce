@@ -1,0 +1,5 @@
+.next/
+node_modules/
+.data/zenvocraft/
+.env*
+!.env.example
